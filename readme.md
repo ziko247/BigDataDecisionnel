@@ -16,3 +16,17 @@ Le choix d’architecture change ce qu’il faut prouver. En **Lambda**, la dém
 Avant le développement, le trinôme soumet une **fiche d’une page** avec le problème métier, les sources et leur volumétrie, le choix d’architecture justifié, la question analytique ou prédictive, les indicateurs, les mesures RGPD, la stack envisagée et la répartition des rôles. Le sujet doit se distinguer de ceux des autres groupes et rester faisable en local avec Docker Compose, avec des données réelles ou réalistes d’un volume qui justifie le traitement distribué.
 
 Les trois rôles couvrent **ingestion, lakehouse et qualité**, **analytics et ML**, puis **orchestration, visualisation et gouvernance**. Les livrables finaux sont le dépôt Git avec README, Docker Compose et données ou générateur, le rapport technique de **15 à 20 pages** avec schéma d’architecture, le support de **10 à 15 diapositives**, la démo en direct et la fiche de contribution individuelle.
+
+## Organisation du projet
+
+Le [dossier de conception](conception.md) décrit les chemins batch et temps réel. La [planche des schémas](diagrammes/index.html) s’ouvre dans un navigateur.
+
+| Dossier | Contenu prévu |
+|---|---|
+| `src/simulation/` | Génération de l’historique Parquet et de la télémétrie en direct |
+| `src/ingestion/` | Ingestion des fichiers et configuration Debezium/Kafka |
+| `src/lakehouse/` et `src/quality/` | Traitements Spark des couches Bronze, Silver et Gold, et contrôles Great Expectations |
+| `src/analytics/` et `src/ml/` | Cube Spark SQL, variables, entraînement et évaluation du modèle |
+| `airflow/dags/` et `infra/` | Orchestration et configuration des services Docker Compose |
+| `dashboards/` et `governance/` | Tableaux Grafana et Superset, catalogue et règles d’accès |
+| `data/` et `tests/` | Données locales générées et futurs tests de la chaîne |

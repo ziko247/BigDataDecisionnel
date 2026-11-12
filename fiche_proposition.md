@@ -1,6 +1,6 @@
 ﻿# Fiche de proposition pour le projet Processus Décisionnel Big Data
-
-## Garder un direct vidéo à l’antenne quand le débit chute
+Zakaria Elmazghi Lina Moulki Aymen Kafif
+## Garder un direct vidéo à l’antenne quand le débit chute 
 
 ### Problème métier
 
